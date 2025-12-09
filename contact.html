@@ -890,105 +890,10 @@
             </form>
         </div>
 
-        <div class="contact-img">
-            <div class="contact-img-wrapper">
-                <div class="decorative-circle"></div>
-                <div class="decorative-circle"></div>
-                <img src="https://illustrations.popsy.co/amber/business-person-with-phone.svg" alt="Contact Us">
-            </div>
-        </div>
+        
     </section>
 
     <footer class="footer">
         <p>&copy; 2025 BlogHub. All rights reserved.</p>
     </footer>
-
-    <script>
-        // Mobile menu toggle functionality
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
-        const body = document.body;
-
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navLinks.classList.toggle('active');
-            body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
-        });
-
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-                body.style.overflow = 'auto';
-            });
-        });
-
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
-                menuToggle.classList.remove('active');
-                navLinks.classList.remove('active');
-                body.style.overflow = 'auto';
-            }
-        });
-
-        // Form submission handling with enhanced animations
-        const contactForm = document.getElementById('contactForm');
-        const successMessage = document.getElementById('successMessage');
-        const submitBtn = contactForm.querySelector('.btn');
-
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            // Get form values
-            const userName = document.getElementById('userName').value;
-            const userEmail = document.getElementById('userEmail').value;
-            const subject = document.getElementById('subject').value;
-            const userMessage = document.getElementById('userMessage').value;
-            
-            // Validate form
-            if (!userName || !userEmail || !subject || !userMessage) {
-                alert('Please fill in all fields');
-                return;
-            }
-            
-            // Add loading state to button
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<span>Sending...</span>';
-            submitBtn.style.opacity = '0.7';
-            submitBtn.disabled = true;
-            
-            // Simulate sending delay (replace with actual API call)
-            setTimeout(() => {
-                // Show success message
-                successMessage.classList.add('show');
-                
-                // Log form data (for demonstration)
-                console.log('Form submitted:', {
-                    name: userName,
-                    email: userEmail,
-                    subject: subject,
-                    message: userMessage,
-                    timestamp: new Date().toISOString()
-                });
-                
-                // Reset button
-                submitBtn.innerHTML = originalText;
-                submitBtn.style.opacity = '1';
-                submitBtn.disabled = false;
-                
-                // Hide success message after 5 seconds
-                setTimeout(() => {
-                    successMessage.classList.remove('show');
-                }, 5000);
-                
-                // Reset form with animation
-                contactForm.reset();
-                
-                // Add submission animation
-                submitBtn.style.transform = 'scale(0.95)';
-                setTimeout(() => {
-                    submitBtn.style.transform = '';
-                },
-                </script
+</body>
