@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blogs</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+       background: linear-gradient(135deg, rgba(208, 93, 43, 0.9), rgba(255, 69, 0, 0.8));
+    }
+
+    .navbar {
+      padding: 20px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: #f8f7f7;
+      z-index: 999;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: rgb(0, 0, 0);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 18px;
+      color: rgb(0, 0, 0);
+      font-weight: 600;
+      text-decoration: none;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: rgb(236, 4, 4);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .page-header {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+      padding: 40px 20px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .page-header p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      opacity: 0.9;
+    }
+
+    .blogs-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 20px;
+    }
+
+    .blog-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .blog-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .blog-card:hover .blog-img {
+      transform: scale(1.05);
+    }
+
+    .blog-content {
+      padding: 25px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-card h2 {
+      font-size: 1.5rem;
+      color: #333;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .blog-card p {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 15px;
+      flex-grow: 1;
+    }
+
+    .writer {
+      font-size: 0.9rem;
+      color: #888;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+
+    .readbtn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      align-self: flex-start;
+    }
+
+    .readbtn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .readbtn:active {
+      transform: scale(0.98);
+    }
+
+    .no-blogs {
+      text-align: center;
+      color: white;
+      font-size: 1.3rem;
+      padding: 60px 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .no-blogs-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      opacity: 0.7;
+    }
+
+    .no-blogs a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: white;
+      color: #667eea;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .no-blogs a:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Blog Detail Page Styles */
+    .blog-detail {
+      display: none;
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .blog-detail.active {
+      display: block;
+    }
+
+    .blog-detail-header {
+      position: relative;
+      height: 400px;
+      overflow: hidden;
+    }
+
+    .blog-detail-header img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .back-btn:hover {
+      background: white;
+      transform: scale(1.05);
+    }
+
+    .blog-detail-content {
+      padding: 40px;
+    }
+
+    .blog-detail-content h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .blog-detail-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: #888;
+      font-size: 1rem;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #eee;
+      flex-wrap: wrap;
+    }
+
+    .blog-detail-body {
+      color: #555;
+      line-height: 1.8;
+      font-size: 1.1rem;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    /* Footer Styles */
+    footer {
+      background: rgba(0, 0, 0, 0.3);
+      color: white;
+      padding: 40px 20px 20px;
+      margin-top: auto;
+      backdrop-filter: blur(10px);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    .footer-section p,
+    .footer-section a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      line-height: 1.8;
+      display: block;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: #fff;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        width: 70%;
+        max-width: 300px;
+        padding: 30px 20px;
+        gap: 25px;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+        border-radius: 20px 0 0 20px;
+        height: calc(100vh - 70px);
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .blogs-container {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 10px;
+      }
+
+      .blog-content {
+        padding: 20px;
+      }
+
+      .blog-card h2 {
+        font-size: 1.3rem;
+      }
+
+      .main-content {
+        padding: 10px;
+      }
+
+      .blog-detail-header {
+        height: 250px;
+      }
+
+      .blog-detail-content {
+        padding: 25px;
+      }
+
+      .blog-detail-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .page-header {
+        padding: 30px 20px;
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .blogs-container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+
+      .page-header {
+        margin-bottom: 20px;
+        padding: 20px 10px;
+      }
+
+      .blog-detail-content h1 {
+        font-size: 1.5rem;
+      }
+
+      .blog-detail-body {
+        font-size: 1rem;
+      }
+
+      .blog-detail-content {
+        padding: 20px;
+      }
+
+      .back-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+      }
+    }
+.delete-btn {
+  margin-top: 25px;
+  background: #e63946;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: #d62828;
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+}
+
+    /* Stagger animation for cards */
+    .blog-card:nth-child(1) { animation-delay: 0.1s; }
+    .blog-card:nth-child(2) { animation-delay: 0.2s; }
+    .blog-card:nth-child(3) { animation-delay: 0.3s; }
+    .blog-card:nth-child(4) { animation-delay: 0.4s; }
+    .blog-card:nth-child(5) { animation-delay: 0.5s; }
+    .blog-card:nth-child(6) { animation-delay: 0.6s; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">📚 Blog Hub</a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="blog-write.html">Write Blog</a>
+    </div>
+    <div class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <!-- Blog List View -->
+    <div id="blogListView">
+      <div class="page-header">
+        <h1>📚 Our Blog</h1>
+        <p>Discover stories, insights, and ideas</p>
+      </div>
+
+      <section class="blogs-container" id="blogsContainer"></section>
+    </div>
+
+    <!-- Blog Detail View -->
+    <div id="blogDetailView" class="blog-detail">
+      <div class="blog-detail-header">
+        <button class="back-btn" onclick="showBlogList()">← Back to Blogs</button>
+        <img id="detailImage" src="" alt="Blog Image" />
+      </div>
+      <div class="blog-detail-content">
+        <h1 id="detailTitle"></h1>
+        <div class="blog-detail-meta">
+          <span>✍️ <span id="detailWriter"></span></span>
+          <span>📅 <span id="detailDate"></span></span>
+           <div class="blog-detail-body" id="detailBody"></div>
+
+<button class="delete-btn" onclick="deleteBlog()">🗑️ Delete Blog</button>
+
+        </div>
+        <div class="blog-detail-body" id="detailBody"></div>
+      </div>
+    </div>
+  </div>
+ 
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About</h3>
+        <p>A platform for sharing thoughts, stories, and ideas with the world.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="blog-write.html">Write a Blog</a>
+      </div>
+      <div class="footer-section">
+        <h3>Connect</h3>
+        <div class="social-links">
+          <a href="#">📘</a>
+          <a href="#">🐦</a>
+          <a href="#">📷</a>
+          <a href="#">💼</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Blog Hub. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when clicking outside or on a link
+    document.addEventListener('click', (e) => {
+      if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
+        navLinks.classList.remove('active');
+      }
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    let currentBlogs = [];
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const container = document.getElementById("blogsContainer");
+      
+      // Load blogs from localStorage
+      currentBlogs = JSON.parse(localStorage.getItem("blogs")) || [];
+
+      if (currentBlogs.length === 0) {
+        container.innerHTML = `
+          <div class="no-blogs">
+            <div class="no-blogs-icon">📝</div>
+            <p>No blogs yet. Be the first to write one!</p>
+            <a href="write.html">Write Your First Blog</a>
+          </div>
+        `;
+        return;
+      }
+
+      displayBlogs();
+    });
+
+    function displayBlogs() {
+      const container = document.getElementById("blogsContainer");
+      container.innerHTML = '';
+      
+      // Show newest blogs first
+      const blogsToShow = [...currentBlogs].reverse();
+      blogsToShow.forEach((blog, index) => {
+        const div = document.createElement("div");
+        div.classList.add("blog-card");
+        div.innerHTML = `
+          <img src="${blog.image}" class="blog-img" alt="${blog.title}" />
+          <div class="blog-content">
+            <h2>${blog.title}</h2>
+            <p>${blog.desc}</p>
+            <p class="writer">✍️ ${blog.writer} | 📅 ${blog.date}</p>
+            <button class="readbtn" onclick="showBlogDetail(${currentBlogs.length - 1 - index})">Read More...</button>
+          </div>
+        `;
+        
+        container.appendChild(div);
+      });
+    }
+function showBlogDetail(index) {
+  const blog = currentBlogs[index];
+  openedBlogIndex = index;
+
+  document.getElementById('detailImage').src = blog.image;
+  document.getElementById('detailTitle').textContent = blog.title;
+  document.getElementById('detailWriter').textContent = blog.writer;
+  document.getElementById('detailDate').textContent = blog.date;
+  document.getElementById('detailBody').textContent = blog.fullContent || blog.content;
+
+  document.getElementById('blogListView').style.display = 'none';
+  document.getElementById('blogDetailView').classList.add('active');
+
+  window.scrollTo(0, 0);
+}
+function deleteBlog() {
+  if (openedBlogIndex === null) return;
+
+  const confirmDelete = confirm("Are you sure you want to delete this blog?");
+  if (!confirmDelete) return;
+
+  currentBlogs.splice(openedBlogIndex, 1);
+  localStorage.setItem("blogs", JSON.stringify(currentBlogs));
+
+  alert("Blog Deleted Successfully!");
+
+  showBlogList();
+  displayBlogs();
+}
+
+
+
+    function showBlogList() {
+      document.getElementById('blogDetailView').classList.remove('active');
+      document.getElementById('blogListView').style.display = 'block';
+      
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>

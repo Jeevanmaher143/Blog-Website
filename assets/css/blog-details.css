@@ -1,0 +1,48 @@
+.blog-details {
+  max-width: 800px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+.blog-details h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.blog-details .writer {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.blog-details .blog-img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  border-radius: 10px;
+}
+
+.blog-details .content {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.blog-details #likeBtn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #ffe6eb;
+  color: #ff4d6d;
+  transition: 0.3s;
+}
+
+.blog-details #likeBtn:hover {
+  background: #ffccd6;
+}

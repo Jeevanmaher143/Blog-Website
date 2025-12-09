@@ -1,0 +1,36 @@
+.footer {
+    margin-top: 50px;
+    background: #111827;
+    color: #fff;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.footer h3 {
+    font-size: 26px;
+}
+
+.footer h3 span {
+    color: #4a6cf7;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    margin: 0 12px;
+    color: #d1d5db;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #4a6cf7;
+}
+
+.copy {
+    margin-top: 20px;
+    color: #9ca3af;
+    font-size: 14px;
+}

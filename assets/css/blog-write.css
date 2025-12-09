@@ -1,0 +1,120 @@
+body {
+    background: #f7f9fc;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Section */
+.write-section {
+    padding: 50px 80px;
+}
+
+.write-section h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.write-section h1 span {
+    color: #4a6cf7;
+}
+
+/* Container */
+.write-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Upload Box */
+.upload-box {
+    width: 35%;
+}
+
+.upload-label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+#blogImage {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid #d4dbe9;
+    background: white;
+}
+
+.image-preview {
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 10px;
+    display: none;
+    box-shadow: 0px 4px 12px rgba(74,108,247,0.3);
+}
+
+/* Blog Form */
+.blog-form {
+    width: 65%;
+}
+
+.input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1.5px solid #d4dbe9;
+    margin-bottom: 20px;
+    font-size: 16px;
+    outline: none;
+}
+
+.input:focus,
+.textarea:focus {
+    border-color: #4a6cf7;
+    box-shadow: 0px 3px 12px rgba(74,108,247,0.2);
+}
+
+.textarea {
+    width: 100%;
+    height: 250px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    border: 1.5px solid #d4dbe9;
+    font-size: 16px;
+    outline: none;
+    resize: none;
+}
+
+/* Button */
+.btn {
+    padding: 14px 26px;
+    background: #4a6cf7;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    width: 100%;
+}
+
+.btn:hover {
+    background: #3652d1;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+
+    .write-section {
+        padding: 30px 20px;
+    }
+
+    .write-container {
+        flex-direction: column;
+    }
+
+    .upload-box,
+    .blog-form {
+        width: 100%;
+    }
+}

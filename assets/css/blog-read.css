@@ -1,0 +1,22 @@
+
+.read-blog {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 20px;
+}
+
+.read-img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.read-blog h1 {
+  margin: 20px 0;
+}
+
+.content {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
